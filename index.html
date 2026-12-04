@@ -13,123 +13,145 @@
   </head>
 
   <body>
-    <!-- ============ HEADER WITH LOGO & NAV ============ -->
-    <header>
-      <div class="logo-title">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo-title" href="/" aria-label="Dalton Friends home">
         <img
           src="https://www.wcpl.info/sites/default/files/wcpl_blue_transparent.png"
-          alt="WCPL Logo"
+            alt=""
         />
-        <h1>Dalton Friends of the Wayne County Public Library</h1>
-      </div>
+          <span>
+            <strong>Dalton Friends</strong>
+            <small>Wayne County Public Library</small>
+          </span>
+        </a>
 
-      <!-- Hamburger menu (visible on mobile) -->
-      <div class="hamburger-menu" onclick="toggleMenu()">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-      </div>
+        <button
+          class="hamburger-menu"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="mobile-navigation"
+          onclick="toggleMenu()"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
 
-      <!-- Mobile navigation links (hidden by default) -->
-      <nav class="mobile-nav">
-        <ul onclick="toggleMenu()">
-          <li><a href="/">Home</a></li>
-          <li><a href="#join">Join Us</a></li>
-          <li><a href="#donate">Support</a></li>
-        </ul>
-      </nav>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="#about">About</a>
+          <a href="#join">Membership</a>
+          <a class="nav-cta" href="#donate">Support Us</a>
+        </nav>
+      </div>
     </header>
 
-    <!-- Gray navigation bar (visible on desktop) -->
-    <nav class="desktop-nav">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="#join">Join Us</a></li>
-        <li><a href="#donate">Support</a></li>
-      </ul>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+      <a href="/">Home</a>
+      <a href="#about">About</a>
+      <a href="#join">Membership</a>
+      <a href="#donate">Support Us</a>
     </nav>
-    <!-- ============ MAIN CONTENT ============ -->
+
     <div class="container">
-      <img
-        src="https://www.wcpl.info/sites/default/files/migrated/images/dalton_resize_2024.jpg"
-        alt="Dalton Library"
-        class="hero-image"
-      />
-      <!-- About / Become a Friend -->
-      <section id="about">
-        <h2>Who are the Friends of the Library?</h2>
-        <p>
-          The Dalton Friends of the WCPL is a non-profit organization that is
-          dedicated to promoting and supporting the services that our library
-          provides to the community. The Dalton Friends of the Library members
-          are passionate library advocates who love the library!
-        </p>
-        <!-- Facebook image button -->
-        <p>
-          <strong>Follow Us on Facebook!</strong><br />
-          <a
-            href="https://www.facebook.com/groups/985710385638990"
-            target="_blank"
-          >
-            <img
-              src="https://img.shields.io/badge/Follow%20Us%20On-Facebook-4267B2?logo=facebook&logoColor=white"
-              alt="Follow Us on Facebook"
-              style="height: 22px"
-            />
-          </a>
-        </p>
+      <section class="hero" aria-labelledby="hero-heading">
+        <img
+          src="https://www.wcpl.info/sites/default/files/migrated/images/dalton_resize_2024.jpg"
+          alt="Dalton branch of the Wayne County Public Library"
+        />
+        <div class="hero-overlay">
+          <p class="eyebrow">Our community library</p>
+          <h1 id="hero-heading">Supporting the Dalton Library, together</h1>
+          <p>Supporting programs, resources, and welcoming spaces for our neighbors.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#join">Become a Friend</a>
+            <a class="button button-secondary" href="#donate">Make a Donation</a>
+          </div>
+        </div>
       </section>
-      <section class="animate">
-        <h2>What do the Friends do?</h2>
+
+      <section id="about" class="intro-section animate">
+        <div class="section-heading">
+          <p class="eyebrow">Community support in action</p>
+          <h2>Who are the Friends?</h2>
+        </div>
+        <div class="intro-grid">
+          <p class="lead">
+            The Dalton Friends of the WCPL is a nonprofit organization dedicated
+            to promoting and supporting the services our library provides.
+          </p>
+          <div class="facebook-card">
+            <div>
+              <span>Stay connected</span>
+              <strong>Follow our community</strong>
+            </div>
+            <a
+              href="https://www.facebook.com/groups/985710385638990"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="facebook-button"
+              aria-label="Follow Dalton Friends on Facebook"
+            >
+              Facebook
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="impact-section animate">
+        <div class="section-heading">
+          <p class="eyebrow">Making a difference</p>
+          <h2>What do the Friends do?</h2>
+        </div>
         <p>
           The Friends of the Library help bring valuable programs and services
           to the community. Membership dues and other fundraising efforts go
-          directly to supporting the Dalton Library by increasing financial
-          resources beyond public funding. Among the many purchases the Friends
-          have made since the group was founded in 2007 are:
+          directly to supporting the Dalton Library beyond public funding.
         </p>
-        <ul>
-          <li>A portable sound system for outdoor programs</li>
-          <li>Replacement and additional toys for the children's area</li>
+        <ul class="impact-list">
+          <li>Portable sound system for outdoor programs</li>
+          <li>New toys for the children's area</li>
           <li>Benches for the front porch</li>
           <li>Seasonal indoor decorations</li>
-          <li>Gift baskets for library reading promotions</li>
-          <li>A refrigerator and microwave for the staff work area</li>
-          <li>Summer flowers in large pots at the library entrance</li>
-          <li>$10,000 toward library expansion in 2015</li>
-          <li>Sponsorship of selected library programs</li>
+          <li>Reading promotion gift baskets</li>
+          <li>Staff refrigerator and microwave</li>
+          <li>Summer flowers at the entrance</li>
+          <li>$10,000 toward library expansion</li>
+          <li>Sponsorship of library programs</li>
         </ul>
-        <p></p>
-        <p>
+        <p class="meeting-note">
           Meetings are held 2-3 times per year and all members are welcome but
           not obligated to attend. At meetings you’ll have the opportunity to
-          network with other library supporters, share ideas and use your skills
-          by volunteering in Friends activities. If you are not able to attend
-          meetings and be an active member, that’s ok! Your membership is still
-          valuable in providing support to the library. All donations to the
-          Friends are recognized via a listing of contributors in the library
-          building.
+          connect, share ideas, and volunteer. If you cannot attend or be active,
+          your membership still provides valuable support. Donations are
+          recognized in a contributor listing inside the library.
         </p>
       </section>
 
       <!-- How to Join -->
       <section id="join" class="animate">
-        <h2>How can I become a Friend of the Dalton Library?</h2>
-        <p>
-          Join us in supporting our library - become a member or renew your
-          membership today. Your donation to the 501 (c)(3) organization is
-          tax-deductible to the extent allowable by law.
-        </p>
+        <div class="join-copy">
+          <p class="eyebrow">Join or renew</p>
+          <h2>Become a Friend of the Dalton Library</h2>
+          <p>
+            Support our library by becoming a member or renewing today.
+            Donations to this 501(c)(3) organization are tax-deductible to the
+            extent allowed by law.
+          </p>
+        </div>
       </section>
 
       <!-- Membership Form -->
-      <section id="membership-form" class="animate">
-        <h2>Membership Form</h2>
-        <p class="note">
-          Please fill out this form to become a
-          <strong>2026 Dalton Friend</strong> of the Wayne County Public
-          Library.
-        </p>
+      <section id="membership-form" class="membership-section animate">
+        <div class="form-heading">
+          <div>
+            <p class="eyebrow">2026 membership</p>
+            <h2>Membership form</h2>
+          </div>
+          <p>Complete the form below to join or renew.</p>
+        </div>
 
         <form
           action="https://formsubmit.co/brianne.froese@gmail.com"
@@ -138,36 +160,46 @@
           <!-- FormSubmit Configuration -->
           <input type="hidden" name="_captcha" value="false" />
 
-          <!-- Name / Address -->
-          <label for="name">Name(s):</label>
-          <input type="text" id="name" name="Name" required />
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="name">Name(s)</label>
+              <input type="text" id="name" name="Name" required />
+            </div>
 
-          <label for="address">Address:</label>
-          <input type="text" id="address" name="Address" required />
+            <div class="field field-full">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="Address" required />
+            </div>
 
-          <label for="city">City:</label>
-          <input type="text" id="city" name="City" required />
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" name="City" required />
+            </div>
+            <div class="field field-small">
+              <label for="state">State</label>
+              <input type="text" id="state" name="State" required />
+            </div>
+            <div class="field field-small">
+              <label for="zip">Zip</label>
+              <input type="text" id="zip" name="Zip" required />
+            </div>
 
-          <label for="state">State:</label>
-          <input type="text" id="state" name="State" required />
-
-          <label for="zip">Zip:</label>
-          <input type="text" id="zip" name="Zip" required />
-
-          <!-- Phone / Email -->
-          <label for="phone">Phone:</label>
-          <input type="tel" id="phone" name="Phone" />
-
-          <label for="email">E-mail:</label>
-          <input type="email" id="email" name="Email" required />
+            <div class="field">
+              <label for="phone">Phone <span>(optional)</span></label>
+              <input type="tel" id="phone" name="Phone" />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="Email" required />
+            </div>
+          </div>
           <p class="note">
             E-mail addresses are kept confidential and are not shared with other
             organizations.
           </p>
 
-          <!-- Checkboxes & Additional Donation -->
-          <div>
-            <label for="household-dues" class="checkbox-text">
+          <div class="membership-options">
+            <label for="household-dues" class="option-card">
               <input
                 class="checkboxes"
                 type="checkbox"
@@ -175,11 +207,12 @@
                 name="Household Dues"
                 value="10"
               />
-              Household Dues ($10)
+              <span>
+                <strong>Household Dues</strong>
+                <small>$10</small>
+              </span>
             </label>
-          </div>
-          <div>
-            <label for="business-donor" class="checkbox-text">
+            <label for="business-donor" class="option-card">
               <input
                 class="checkboxes"
                 type="checkbox"
@@ -187,63 +220,81 @@
                 name="Business Donor"
                 value="25"
               />
-              Business Donor ($25)
+              <span>
+                <strong>Business Donor</strong>
+                <small>$25</small>
+              </span>
             </label>
           </div>
 
-          <label for="additional-donation">Additional Donation ($):</label>
-          <input
-            type="number"
-            id="additional-donation"
-            name="Additional Donation"
-            step="0.01"
-            min="0"
-          />
-
-          <!-- Read-Only Total -->
-          <label for="total">TOTAL ($):</label>
-          <input
-            type="number"
-            id="total"
-            name="Total"
-            step="0.01"
-            min="0"
-            readonly
-          />
-
-          <!-- Submit Button -->
-          <button type="submit">Submit</button>
+          <div class="form-total">
+            <div class="field">
+              <label for="additional-donation">Additional donation</label>
+              <div class="currency-input">
+                <span>$</span>
+                <input
+                  type="number"
+                  id="additional-donation"
+                  name="Additional Donation"
+                  step="0.01"
+                  min="0"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="total">Total</label>
+              <div class="currency-input total-input">
+                <span>$</span>
+                <input
+                  type="number"
+                  id="total"
+                  name="Total"
+                  step="0.01"
+                  min="0"
+                  readonly
+                  value="0.00"
+                />
+              </div>
+            </div>
+            <button type="submit">Submit membership</button>
+          </div>
         </form>
       </section>
 
       <!-- Donation Buttons -->
       <section class="donation-section" id="donate">
-        <p>Pay online via Venmo/PayPal or write a check and mail to:</p>
-        <strong
-          >Friends of the Dalton Library, PO Box 105, Dalton, OH 44618</strong
-        >
-
-        <div class="donation-buttons">
-          <!-- Replace with your actual Venmo/PayPal links -->
-          <a
-            href="https://venmo.com/code?user_id=4288981436991367407&created=1743983262.329354&printed=1"
-            target="_blank"
-            class="venmo-button"
-            >Venmo</a
-          >
-          <a
-            href="https://www.paypal.com/donate/?hosted_button_id=P8HVUJ4979E54"
-            target="_blank"
-            class="paypal-button"
-            >PayPal</a
-          >
+        <div>
+          <p class="eyebrow">Support the library</p>
+          <h2>Every contribution helps</h2>
+        </div>
+        <div class="donation-content">
+          <p>Pay online or send a check to:</p>
+          <strong>Friends of the Dalton Library<br />PO Box 105, Dalton, OH 44618</strong>
+          <div class="donation-buttons">
+            <a
+              href="https://venmo.com/code?user_id=4288981436991367407&created=1743983262.329354&printed=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="venmo-button"
+            >Venmo</a>
+            <a
+              href="https://www.paypal.com/donate/?hosted_button_id=P8HVUJ4979E54"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="paypal-button"
+            >PayPal</a>
+          </div>
         </div>
       </section>
     </div>
 
     <!-- ============ FOOTER ============ -->
     <footer>
-      <p>&copy; 2025 Matt Schlabach</p>
+      <div class="footer-inner">
+        <p><strong>Dalton Friends</strong><br />Wayne County Public Library</p>
+        <p>&copy; <span id="current-year">2026</span> Dalton Friends of the Wayne County Public Library</p>
+      </div>
     </footer>
     <script>
       // Auto-calculate TOTAL from checkboxes + additional donation
