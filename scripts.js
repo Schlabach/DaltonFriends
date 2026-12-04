@@ -1,28 +1,25 @@
-// Hamburger Menu Toggle for Mobile Navigation
-const menuBtn = document.getElementById("menu-btn");
-const navLinks = document.getElementById("nav-links");
-
-// To make the nav responsive in mobile
-const navLinksMobile = document.querySelector("nav ul");
-if (navLinksMobile) {
-  navLinksMobile.classList.add("mobile");
-  console.log("mobile");
-}
 function toggleMenu() {
   const mobileNav = document.querySelector(".mobile-nav");
+  const menuButton = document.querySelector(".hamburger-menu");
+  if (!mobileNav || !menuButton) return;
+
   mobileNav.classList.toggle("open");
-  console.log("clicked2");
+  menuButton.classList.toggle("active");
+  menuButton.setAttribute(
+    "aria-expanded",
+    mobileNav.classList.contains("open") ? "true" : "false"
+  );
 }
+
 document.addEventListener("DOMContentLoaded", () => {
   const animateElements = document.querySelectorAll(".animate");
 
   const observer = new IntersectionObserver(
-    (entries, observer) => {
+    (entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
-          // Optional: unobserve if you only want the animation once
-          observer.unobserve(entry.target);
+          currentObserver.unobserve(entry.target);
         }
       });
     },
@@ -32,4 +29,17 @@ document.addEventListener("DOMContentLoaded", () => {
   animateElements.forEach((el) => {
     observer.observe(el);
   });
+
+  const mobileNav = document.querySelector(".mobile-nav");
+  const menuButton = document.querySelector(".hamburger-menu");
+  document.querySelectorAll(".mobile-nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.classList.remove("open");
+      menuButton.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  const year = document.getElementById("current-year");
+  if (year) year.textContent = new Date().getFullYear();
 });
